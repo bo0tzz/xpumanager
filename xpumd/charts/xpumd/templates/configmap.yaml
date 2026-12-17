@@ -176,11 +176,14 @@ data:
                 severity: failed
               "*":
                 severity: warning
-  # With prometheus.monitor, the prometheus exporter is added to the metrics
-  # pipeline, so that the ServiceMonitor has something to scrape.
+  {{- /*
+  With prometheus.monitor, the prometheus exporter is added to the metrics
+  pipeline, so that the ServiceMonitor has something to scrape. Skipped if
+  the default metrics pipeline was removed (e.g. for a named pipeline).
+  */}}
   {{- $config := deepCopy .Values.config }}
-  {{- if .Values.prometheus.monitor }}
-  {{- $metrics := $config.service.pipelines.metrics }}
+  {{- $metrics := dig "service" "pipelines" "metrics" nil $config }}
+  {{- if and .Values.prometheus.monitor (kindIs "map" $metrics) }}
   {{- $_ := set $metrics "exporters" (append ($metrics.exporters | default list) "prometheus" | uniq) }}
   {{- end }}
   config.yaml: |-
