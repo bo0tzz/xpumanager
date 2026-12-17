@@ -89,6 +89,7 @@ gpuAccess: dra
 # @schema additionalProperties:false
 prometheus:
   # -- Add Prometheus service monitor for XPUMD, requires Prometheus to be installed.
+  # Also adds the `prometheus` exporter to the metrics pipeline.
   # overrides `service.create`
   monitor: false
   # -- Helm release name for Helm ('kube-prometheus') chart that installed Prometheus.

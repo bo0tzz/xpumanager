@@ -176,5 +176,12 @@ data:
                 severity: failed
               "*":
                 severity: warning
+  # With prometheus.monitor, the prometheus exporter is added to the metrics
+  # pipeline, so that the ServiceMonitor has something to scrape.
+  {{- $config := deepCopy .Values.config }}
+  {{- if .Values.prometheus.monitor }}
+  {{- $metrics := $config.service.pipelines.metrics }}
+  {{- $_ := set $metrics "exporters" (append ($metrics.exporters | default list) "prometheus" | uniq) }}
+  {{- end }}
   config.yaml: |-
-{{ .Values.config | toYaml | indent 4 }}
+{{ $config | toYaml | indent 4 }}
