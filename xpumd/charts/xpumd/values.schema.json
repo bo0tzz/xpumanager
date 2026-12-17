@@ -302,7 +302,7 @@
             "type": "object",
             "properties": {
                 "monitor": {
-                    "description": "Add Prometheus service monitor for XPUMD, requires Prometheus to be installed. Also adds the `prometheus` exporter to the metrics pipeline. overrides `service.create`",
+                    "description": "Add Prometheus service monitor for XPUMD, requires Prometheus to be installed. Also adds the `prometheus` exporter to the default `metrics` pipeline, unless a pipeline already uses one (which must then listen on port 8080); a named pipeline needs it added explicitly. overrides `service.create`",
                     "type": "boolean"
                 },
                 "release": {
